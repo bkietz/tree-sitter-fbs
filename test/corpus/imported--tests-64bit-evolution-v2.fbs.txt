@@ -1,0 +1,35 @@
+========
+tests/64bit/evolution/v2.fbs
+========
+namespace v2;
+
+table RootTable {
+  a:float;
+  b:[uint8];
+  big_vector:[uint8] (vector64);
+}
+
+root_type RootTable;
+
+--------
+
+(schema
+  (namespace
+    (identifier))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (builtin_type))
+    (field
+      (identifier)
+      (vector_type
+        (builtin_type)))
+    (field
+      (identifier)
+      (vector_type
+        (builtin_type))
+      (attribute
+        (identifier))))
+  (root
+    (identifier)))

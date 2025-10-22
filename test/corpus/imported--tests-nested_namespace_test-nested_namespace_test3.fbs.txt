@@ -1,0 +1,27 @@
+========
+tests/nested_namespace_test/nested_namespace_test3.fbs
+========
+include "nested_namespace_test1.fbs";
+
+namespace NamespaceA.NamespaceB;
+
+table ColorTestTable {
+  color:NamespaceB.Color = Blue;
+}
+
+--------
+
+(schema
+  (include
+    (string))
+  (namespace
+    (identifier)
+    (identifier))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (declared_type
+        (identifier)
+        (identifier))
+      (identifier))))

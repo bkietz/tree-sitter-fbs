@@ -1,0 +1,182 @@
+========
+tests/key_field/key_field_sample.fbs
+========
+namespace keyfield.sample;
+
+struct Baz {
+  a: [uint8:4] (key); // A fixed-sized array of uint8 as a Key
+  b: uint8 ;
+}
+
+struct Bar {
+  a: [float:3] (key); // A fixed-sized array of float as a Key
+  b: uint8;
+}
+
+struct Color {
+  rgb: [float:3] (key);
+  tag: uint8;
+}
+
+struct Apple {
+  tag: uint8;
+  color: Color(key);
+}
+
+struct Fruit {
+  a: Apple (key);
+  b: uint8;
+}
+
+struct Rice {
+  origin: [uint8:3];
+  quantity: uint32;
+}
+
+struct Grain {
+  a: [Rice:3] (key);
+  tag: uint8;
+}
+
+table FooTable {
+  a: int;
+  b: int;
+  c: string (key);
+  d: [Baz];
+  e: [Bar];
+  f: [Apple];
+  g: [Fruit];
+  h: [Grain];
+}
+root_type FooTable;
+
+
+--------
+
+(schema
+  (namespace
+    (identifier)
+    (identifier))
+  (struct
+    (identifier)
+    (field
+      (identifier)
+      (array_type
+        (builtin_type)
+        (integer))
+      (attribute
+        (identifier)))
+    (comment)
+    (field
+      (identifier)
+      (builtin_type)))
+  (struct
+    (identifier)
+    (field
+      (identifier)
+      (array_type
+        (builtin_type)
+        (integer))
+      (attribute
+        (identifier)))
+    (comment)
+    (field
+      (identifier)
+      (builtin_type)))
+  (struct
+    (identifier)
+    (field
+      (identifier)
+      (array_type
+        (builtin_type)
+        (integer))
+      (attribute
+        (identifier)))
+    (field
+      (identifier)
+      (builtin_type)))
+  (struct
+    (identifier)
+    (field
+      (identifier)
+      (builtin_type))
+    (field
+      (identifier)
+      (declared_type
+        (identifier))
+      (attribute
+        (identifier))))
+  (struct
+    (identifier)
+    (field
+      (identifier)
+      (declared_type
+        (identifier))
+      (attribute
+        (identifier)))
+    (field
+      (identifier)
+      (builtin_type)))
+  (struct
+    (identifier)
+    (field
+      (identifier)
+      (array_type
+        (builtin_type)
+        (integer)))
+    (field
+      (identifier)
+      (builtin_type)))
+  (struct
+    (identifier)
+    (field
+      (identifier)
+      (array_type
+        (declared_type
+          (identifier))
+        (integer))
+      (attribute
+        (identifier)))
+    (field
+      (identifier)
+      (builtin_type)))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (builtin_type))
+    (field
+      (identifier)
+      (builtin_type))
+    (field
+      (identifier)
+      (builtin_type)
+      (attribute
+        (identifier)))
+    (field
+      (identifier)
+      (vector_type
+        (declared_type
+          (identifier))))
+    (field
+      (identifier)
+      (vector_type
+        (declared_type
+          (identifier))))
+    (field
+      (identifier)
+      (vector_type
+        (declared_type
+          (identifier))))
+    (field
+      (identifier)
+      (vector_type
+        (declared_type
+          (identifier))))
+    (field
+      (identifier)
+      (vector_type
+        (declared_type
+          (identifier)))))
+  (root
+    (identifier)))

@@ -1,0 +1,32 @@
+========
+dart/test/bool_structs.fbs
+========
+// Test for #7355
+table Foo {
+  my_foo : foo_properties;
+}
+
+struct foo_properties
+{
+    a : bool;
+    b : bool;
+}
+
+--------
+
+(schema
+  (comment)
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (declared_type
+        (identifier))))
+  (struct
+    (identifier)
+    (field
+      (identifier)
+      (builtin_type))
+    (field
+      (identifier)
+      (builtin_type))))

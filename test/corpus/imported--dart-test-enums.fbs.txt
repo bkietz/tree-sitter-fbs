@@ -1,0 +1,35 @@
+========
+dart/test/enums.fbs
+========
+enum OptionsEnum : uint32
+{
+    A = 1,
+    B = 2,
+    C = 3
+}
+
+table MyTable {
+    options : [OptionsEnum];
+}
+
+--------
+
+(schema
+  (enumeration
+    (identifier)
+    (enumerator
+      (identifier)
+      (integer))
+    (enumerator
+      (identifier)
+      (integer))
+    (enumerator
+      (identifier)
+      (integer)))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (vector_type
+        (declared_type
+          (identifier))))))

@@ -1,0 +1,30 @@
+========
+tests/include_test/include_test1.fbs
+========
+include "sub/include_test2.fbs";
+include "sub/include_test2.fbs";  // should be skipped
+include "include_test1.fbs";  // should be skipped
+
+table TableA {
+  b:MyGame.OtherNameSpace.TableB;
+}
+
+--------
+
+(schema
+  (include
+    (string))
+  (include
+    (string))
+  (comment)
+  (include
+    (string))
+  (comment)
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (declared_type
+        (identifier)
+        (identifier)
+        (identifier)))))

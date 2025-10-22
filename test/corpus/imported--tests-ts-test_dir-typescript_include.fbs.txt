@@ -1,0 +1,41 @@
+========
+tests/ts/test_dir/typescript_include.fbs
+========
+include 'typescript_transitive_include.fbs';
+
+namespace foobar;
+
+enum class: int {
+  arguments,
+}
+
+table Tab {
+  abc:Abc;
+  arg:class;
+  name:string;
+}
+
+--------
+
+(schema
+  (include
+    (string))
+  (namespace
+    (identifier))
+  (enumeration
+    (identifier)
+    (enumerator
+      (identifier)))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (declared_type
+        (identifier)))
+    (field
+      (identifier)
+      (declared_type
+        (identifier)))
+    (field
+      (identifier)
+      (builtin_type))))

@@ -1,0 +1,59 @@
+========
+tests/service_test.fbs
+========
+namespace example;
+
+table HelloRequest {}
+table HelloResponse {}
+
+rpc_service HelloService {
+  Hello(HelloRequest):HelloResponse;
+  StreamClient(HelloRequest):HelloResponse (streaming: "client");
+  StreamServer(HelloRequest):HelloResponse (streaming: "server");
+  Stream(HelloRequest):HelloResponse (streaming: "bidi");
+}
+
+--------
+
+(schema
+  (namespace
+    (identifier))
+  (table
+    (identifier))
+  (table
+    (identifier))
+  (service
+    (identifier)
+    (method
+      (identifier)
+      (declared_type
+        (identifier))
+      (declared_type
+        (identifier)))
+    (method
+      (identifier)
+      (declared_type
+        (identifier))
+      (declared_type
+        (identifier))
+      (attribute
+        (identifier)
+        (string)))
+    (method
+      (identifier)
+      (declared_type
+        (identifier))
+      (declared_type
+        (identifier))
+      (attribute
+        (identifier)
+        (string)))
+    (method
+      (identifier)
+      (declared_type
+        (identifier))
+      (declared_type
+        (identifier))
+      (attribute
+        (identifier)
+        (string)))))

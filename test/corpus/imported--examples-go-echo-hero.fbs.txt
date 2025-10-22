@@ -1,0 +1,23 @@
+========
+examples/go-echo/hero.fbs
+========
+namespace hero;
+
+table Warrior {
+	name: string;
+	hp: uint32;
+}
+
+--------
+
+(schema
+  (namespace
+    (identifier))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (builtin_type))
+    (field
+      (identifier)
+      (builtin_type))))

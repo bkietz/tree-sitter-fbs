@@ -1,0 +1,43 @@
+========
+goldens/schema/basic.fbs
+========
+// This file should contain the basics of flatbuffers that all languages should
+// support.
+
+namespace flatbuffers.goldens;
+
+table Galaxy {
+  num_stars:long;
+}
+
+table Universe {
+  age:double;
+  galaxies:[Galaxy];
+}
+
+root_type Universe;
+--------
+
+(schema
+  (comment)
+  (comment)
+  (namespace
+    (identifier)
+    (identifier))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (builtin_type)))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (builtin_type))
+    (field
+      (identifier)
+      (vector_type
+        (declared_type
+          (identifier)))))
+  (root
+    (identifier)))

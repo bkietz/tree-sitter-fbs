@@ -1,0 +1,155 @@
+==================
+Single table
+==================
+
+namespace quux.flatbuf;
+
+table Foo {
+  bar: int = 56;
+  baz: float = 3.14159e+0 (key, rename: "c++: bazz");
+}
+
+root_type Foo;
+
+---
+
+(schema
+  (namespace
+    (identifier)
+    (identifier))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (builtin_type)
+      (integer))
+    (field
+      (identifier)
+      (builtin_type)
+      (float)
+      (attribute
+        (identifier))
+      (attribute
+        (identifier)
+        (string))))
+  (root
+    (identifier)))
+
+==========================
+nothing
+==========================
+
+
+---
+
+(schema)
+
+==========================
+just root_type
+==========================
+
+root_type Root;
+
+---
+
+(schema
+  (root
+    (identifier)))
+
+==========================
+some includes
+==========================
+
+include "foo.fbs";
+include "bar.fbs";
+
+---
+
+(schema
+  (include
+    (string))
+  (include
+    (string)))
+
+==========================
+namespace and comment
+==========================
+
+/// foo
+namespace baz;
+
+---
+
+(schema
+  (comment)
+  (namespace
+    (identifier)))
+
+==================
+Single enum
+==================
+
+namespace quux.flatbuf;
+
+enum Foo : int32 {
+  BAR = 3,
+  BAZ,
+}
+
+---
+
+(schema
+  (namespace
+    (identifier)
+    (identifier))
+  (enumeration
+    (identifier)
+    (enumerator
+      (identifier)
+      (integer))
+    (enumerator
+      (identifier))))
+
+==================
+Single union
+==================
+
+namespace quux.flatbuf;
+
+table PointPosition { x:uint; y:uint; }
+table MarkerPosition {}
+union Position {
+  Start:MarkerPosition,
+  PointPosition,
+  Finish:MarkerPosition
+}
+
+---
+
+(schema
+  (namespace
+    (identifier)
+    (identifier))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (builtin_type))
+    (field
+      (identifier)
+      (builtin_type)))
+  (table
+    (identifier))
+  (union
+    (identifier)
+    (union_member
+      (identifier)
+      (declared_type
+        (identifier)))
+    (union_member
+      (declared_type
+        (identifier)))
+    (union_member
+      (identifier)
+      (declared_type
+        (identifier)))))

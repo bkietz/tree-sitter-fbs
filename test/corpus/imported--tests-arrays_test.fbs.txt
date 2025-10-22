@@ -1,0 +1,106 @@
+========
+tests/arrays_test.fbs
+========
+namespace MyGame.Example;
+
+enum TestEnum : byte { A, B, C }
+
+struct NestedStruct{
+  a:[int:2];
+  b:TestEnum;
+  c:[TestEnum:2];
+  d:[int64:2];
+}
+
+struct ArrayStruct{
+  a:float;
+  b:[int:0xF];
+  c:byte;
+  d:[NestedStruct:2];
+  e:int32;
+  f:[int64:2];
+}
+
+table ArrayTable{
+  a:ArrayStruct;
+}
+
+root_type ArrayTable;
+file_identifier "ARRT";
+file_extension "mon";
+
+--------
+
+(schema
+  (namespace
+    (identifier)
+    (identifier))
+  (enumeration
+    (identifier)
+    (enumerator
+      (identifier))
+    (enumerator
+      (identifier))
+    (enumerator
+      (identifier)))
+  (struct
+    (identifier)
+    (field
+      (identifier)
+      (array_type
+        (builtin_type)
+        (integer)))
+    (field
+      (identifier)
+      (declared_type
+        (identifier)))
+    (field
+      (identifier)
+      (array_type
+        (declared_type
+          (identifier))
+        (integer)))
+    (field
+      (identifier)
+      (array_type
+        (builtin_type)
+        (integer))))
+  (struct
+    (identifier)
+    (field
+      (identifier)
+      (builtin_type))
+    (field
+      (identifier)
+      (array_type
+        (builtin_type)
+        (integer)))
+    (field
+      (identifier)
+      (builtin_type))
+    (field
+      (identifier)
+      (array_type
+        (declared_type
+          (identifier))
+        (integer)))
+    (field
+      (identifier)
+      (builtin_type))
+    (field
+      (identifier)
+      (array_type
+        (builtin_type)
+        (integer))))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (declared_type
+        (identifier))))
+  (root
+    (identifier))
+  (file_identifier
+    (string))
+  (file_extension
+    (string)))

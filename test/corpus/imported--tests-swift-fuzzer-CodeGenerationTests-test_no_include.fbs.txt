@@ -1,0 +1,46 @@
+========
+tests/swift/fuzzer/CodeGenerationTests/test_no_include.fbs
+========
+struct BytesCount { 
+  x: int64;
+}
+
+table InternalMessage { 
+  str: string;
+}
+
+table Message { 
+  id: int64;
+  position: BytesCount (required);
+  pointer: InternalMessage (required);
+}
+--------
+
+(schema
+  (struct
+    (identifier)
+    (field
+      (identifier)
+      (builtin_type)))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (builtin_type)))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (builtin_type))
+    (field
+      (identifier)
+      (declared_type
+        (identifier))
+      (attribute
+        (identifier)))
+    (field
+      (identifier)
+      (declared_type
+        (identifier))
+      (attribute
+        (identifier)))))

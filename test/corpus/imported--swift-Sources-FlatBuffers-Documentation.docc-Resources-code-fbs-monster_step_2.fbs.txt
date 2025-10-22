@@ -1,0 +1,16 @@
+========
+swift/Sources/FlatBuffers/Documentation.docc/Resources/code/fbs/monster_step_2.fbs
+========
+enum Color:byte { red, green, blue }
+
+--------
+
+(schema
+  (enumeration
+    (identifier)
+    (enumerator
+      (identifier))
+    (enumerator
+      (identifier))
+    (enumerator
+      (identifier))))

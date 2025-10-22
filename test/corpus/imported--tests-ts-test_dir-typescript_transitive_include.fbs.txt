@@ -1,0 +1,18 @@
+========
+tests/ts/test_dir/typescript_transitive_include.fbs
+========
+namespace foobar;
+
+enum Abc: int {
+  a,
+}
+
+--------
+
+(schema
+  (namespace
+    (identifier))
+  (enumeration
+    (identifier)
+    (enumerator
+      (identifier))))

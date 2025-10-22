@@ -1,0 +1,14 @@
+========
+tests/swift/fuzzer/CodeGenerationTests/test_import.fbs
+========
+table Message {
+  internal_message: string;
+}
+--------
+
+(schema
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (builtin_type))))

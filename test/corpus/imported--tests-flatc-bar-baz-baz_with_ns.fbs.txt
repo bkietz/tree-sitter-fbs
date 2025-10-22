@@ -1,0 +1,27 @@
+========
+tests/flatc/bar/baz/baz_with_ns.fbs
+========
+namespace baz;
+
+enum Baz : short {
+  None = 0,
+  Red,
+  Green,
+  Blue,
+}
+--------
+
+(schema
+  (namespace
+    (identifier))
+  (enumeration
+    (identifier)
+    (enumerator
+      (identifier)
+      (integer))
+    (enumerator
+      (identifier))
+    (enumerator
+      (identifier))
+    (enumerator
+      (identifier))))

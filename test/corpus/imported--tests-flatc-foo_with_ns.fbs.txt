@@ -1,0 +1,28 @@
+========
+tests/flatc/foo_with_ns.fbs
+========
+include "bar/bar_with_ns.fbs";
+
+namespace something;
+
+table Foo {
+  bar:bar.Bar;
+}
+
+root_type Foo;
+--------
+
+(schema
+  (include
+    (string))
+  (namespace
+    (identifier))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (declared_type
+        (identifier)
+        (identifier))))
+  (root
+    (identifier)))

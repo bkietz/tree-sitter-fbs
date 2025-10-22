@@ -1,0 +1,105 @@
+========
+tests/rust_namer_test.fbs
+========
+namespace RustNamerTest;
+
+table FieldTable {}
+
+union FieldUnion {
+  f :FieldTable (id: 0),
+}
+
+table RootTable {
+  field42 :FieldUnion (id: 1);
+}
+
+table PlayerStatEvent {}
+table PlayerSpectate {}
+table PlayerInputChange {}
+
+union GameMessage
+{
+  PlayerStatEvent,
+  PlayerSpectate,
+	PlayerInputChange
+}
+
+table GameMessageWrapper
+{
+	Message:GameMessage;
+}
+
+struct PossiblyReservedWords
+{
+  // Keywords reserved by Rust namer
+  follow: float;
+  push: float;
+  // Keywords no longer reserved by Rust namer
+  size: float;
+  alignment: float;
+}
+
+--------
+
+(schema
+  (namespace
+    (identifier))
+  (table
+    (identifier))
+  (union
+    (identifier)
+    (union_member
+      (identifier)
+      (declared_type
+        (identifier))
+      (attribute
+        (identifier)
+        (integer))))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (declared_type
+        (identifier))
+      (attribute
+        (identifier)
+        (integer))))
+  (table
+    (identifier))
+  (table
+    (identifier))
+  (table
+    (identifier))
+  (union
+    (identifier)
+    (union_member
+      (declared_type
+        (identifier)))
+    (union_member
+      (declared_type
+        (identifier)))
+    (union_member
+      (declared_type
+        (identifier))))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (declared_type
+        (identifier))))
+  (struct
+    (identifier)
+    (comment)
+    (field
+      (identifier)
+      (builtin_type))
+    (field
+      (identifier)
+      (builtin_type))
+    (comment)
+    (field
+      (identifier)
+      (builtin_type))
+    (field
+      (identifier)
+      (builtin_type))))

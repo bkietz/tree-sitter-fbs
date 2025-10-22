@@ -1,0 +1,74 @@
+========
+tests/keyword_test.fbs
+========
+namespace KeywordTest;
+
+enum ABC: int { void, where, stackalloc }
+
+enum public: int { }
+
+table KeywordsInTable {
+  is: ABC = void;
+  private: public;
+  type: int;
+  default: bool = false;
+}
+
+union KeywordsInUnion {
+  static: KeywordsInTable,
+  internal: KeywordsInTable,
+}
+
+table Table2 {
+  type: KeywordsInUnion;
+}
+
+--------
+
+(schema
+  (namespace
+    (identifier))
+  (enumeration
+    (identifier)
+    (enumerator
+      (identifier))
+    (enumerator
+      (identifier))
+    (enumerator
+      (identifier)))
+  (enumeration
+    (identifier))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (declared_type
+        (identifier))
+      (identifier))
+    (field
+      (identifier)
+      (declared_type
+        (identifier)))
+    (field
+      (identifier)
+      (builtin_type))
+    (field
+      (identifier)
+      (builtin_type)
+      (boolean)))
+  (union
+    (identifier)
+    (union_member
+      (identifier)
+      (declared_type
+        (identifier)))
+    (union_member
+      (identifier)
+      (declared_type
+        (identifier))))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (declared_type
+        (identifier)))))

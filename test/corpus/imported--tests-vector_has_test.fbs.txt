@@ -1,0 +1,36 @@
+========
+tests/vector_has_test.fbs
+========
+namespace Swift.Tests;
+
+table Vectors
+{
+  none:[ulong];
+  empty:[ulong];
+  array:[ulong];
+}
+
+root_type Vectors;
+
+--------
+
+(schema
+  (namespace
+    (identifier)
+    (identifier))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (vector_type
+        (builtin_type)))
+    (field
+      (identifier)
+      (vector_type
+        (builtin_type)))
+    (field
+      (identifier)
+      (vector_type
+        (builtin_type))))
+  (root
+    (identifier)))

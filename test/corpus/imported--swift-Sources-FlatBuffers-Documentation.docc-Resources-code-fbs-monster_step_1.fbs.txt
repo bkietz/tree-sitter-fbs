@@ -1,0 +1,8 @@
+========
+swift/Sources/FlatBuffers/Documentation.docc/Resources/code/fbs/monster_step_1.fbs
+========
+
+
+--------
+
+(schema)

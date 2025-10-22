@@ -1,0 +1,72 @@
+========
+tests/ts/typescript_keywords.fbs
+========
+include 'test_dir/typescript_include.fbs';
+include 'reflection/reflection.fbs';
+
+// This file includes a variety of keywords meant to deliberately interfere
+// with typescript keywords.
+namespace typescript;
+
+enum class: int {
+  new,
+  instanceof,
+}
+
+table Object {
+  return:int;
+  if:int;
+  switch:int;
+  enum:class;
+  enum2:foobar.class;
+  enum3:foobar.Abc;
+  reflect:reflection.Schema;
+}
+
+--------
+
+(schema
+  (include
+    (string))
+  (include
+    (string))
+  (comment)
+  (comment)
+  (namespace
+    (identifier))
+  (enumeration
+    (identifier)
+    (enumerator
+      (identifier))
+    (enumerator
+      (identifier)))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (builtin_type))
+    (field
+      (identifier)
+      (builtin_type))
+    (field
+      (identifier)
+      (builtin_type))
+    (field
+      (identifier)
+      (declared_type
+        (identifier)))
+    (field
+      (identifier)
+      (declared_type
+        (identifier)
+        (identifier)))
+    (field
+      (identifier)
+      (declared_type
+        (identifier)
+        (identifier)))
+    (field
+      (identifier)
+      (declared_type
+        (identifier)
+        (identifier)))))

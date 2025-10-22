@@ -1,0 +1,23 @@
+========
+tests/flatc/bar/baz/baz.fbs
+========
+enum Baz : short {
+  None = 0,
+  Red,
+  Green,
+  Blue,
+}
+--------
+
+(schema
+  (enumeration
+    (identifier)
+    (enumerator
+      (identifier)
+      (integer))
+    (enumerator
+      (identifier))
+    (enumerator
+      (identifier))
+    (enumerator
+      (identifier))))

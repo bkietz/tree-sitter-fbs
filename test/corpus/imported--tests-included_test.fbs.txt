@@ -1,0 +1,15 @@
+========
+tests/included_test.fbs
+========
+table Wrapped {
+  a:double;
+}
+
+--------
+
+(schema
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (builtin_type))))

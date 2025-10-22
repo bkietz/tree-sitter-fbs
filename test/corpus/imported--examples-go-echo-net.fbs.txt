@@ -1,0 +1,36 @@
+========
+examples/go-echo/net.fbs
+========
+include "hero.fbs";
+
+namespace net;
+
+table Request {
+	player: hero.Warrior;
+}
+
+table Response  {
+	player: hero.Warrior;
+}
+
+--------
+
+(schema
+  (include
+    (string))
+  (namespace
+    (identifier))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (declared_type
+        (identifier)
+        (identifier))))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (declared_type
+        (identifier)
+        (identifier)))))

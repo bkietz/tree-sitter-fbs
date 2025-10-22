@@ -1,0 +1,22 @@
+========
+tests/flatc/bar/bar_with_foo.fbs
+========
+include "foo.fbs";
+include "baz/baz.fbs";
+
+table BarWithFoo {
+  foo:Foo;
+}
+--------
+
+(schema
+  (include
+    (string))
+  (include
+    (string))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (declared_type
+        (identifier)))))

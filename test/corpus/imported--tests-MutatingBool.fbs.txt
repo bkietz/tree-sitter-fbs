@@ -1,0 +1,26 @@
+========
+tests/MutatingBool.fbs
+========
+
+struct Property {
+  property: bool;
+}
+
+table TestMutatingBool {
+  b: Property;
+}
+
+--------
+
+(schema
+  (struct
+    (identifier)
+    (field
+      (identifier)
+      (builtin_type)))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (declared_type
+        (identifier)))))

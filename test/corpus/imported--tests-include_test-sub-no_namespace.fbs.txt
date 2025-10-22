@@ -1,0 +1,15 @@
+========
+tests/include_test/sub/no_namespace.fbs
+========
+table Pizza {
+  size: int;
+}
+
+--------
+
+(schema
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (builtin_type))))

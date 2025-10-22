@@ -1,0 +1,137 @@
+========
+kotlin/benchmark/monster_test_kotlin.fbs
+========
+// Example IDL file for our monster's schema.
+
+namespace monster;
+
+enum Color:byte { Red = 0, Green, Blue = 2 }
+
+union Equipment { Weapon } // Optionally add more tables.
+
+struct Vec3 {
+  x:float;
+  y:float;
+  z:float;
+}
+
+table Monster {
+  pos:Vec3;
+  mana:short = 150;
+  hp:short = 100;
+  name:string;
+  friendly:bool = false (deprecated);
+  inventory:[ubyte];
+  color:Color = Blue;
+  weapons:[Weapon];
+  equipped:Equipment;
+  path:[Vec3];
+}
+
+table Weapon {
+  name:string;
+  damage:short;
+}
+
+table AllMonsters {
+   monsters: [Monster];
+}
+
+root_type AllMonsters;
+
+--------
+
+(schema
+  (comment)
+  (namespace
+    (identifier))
+  (enumeration
+    (identifier)
+    (enumerator
+      (identifier)
+      (integer))
+    (enumerator
+      (identifier))
+    (enumerator
+      (identifier)
+      (integer)))
+  (union
+    (identifier)
+    (union_member
+      (declared_type
+        (identifier))))
+  (comment)
+  (struct
+    (identifier)
+    (field
+      (identifier)
+      (builtin_type))
+    (field
+      (identifier)
+      (builtin_type))
+    (field
+      (identifier)
+      (builtin_type)))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (declared_type
+        (identifier)))
+    (field
+      (identifier)
+      (builtin_type)
+      (integer))
+    (field
+      (identifier)
+      (builtin_type)
+      (integer))
+    (field
+      (identifier)
+      (builtin_type))
+    (field
+      (identifier)
+      (builtin_type)
+      (boolean)
+      (attribute
+        (identifier)))
+    (field
+      (identifier)
+      (vector_type
+        (builtin_type)))
+    (field
+      (identifier)
+      (declared_type
+        (identifier))
+      (identifier))
+    (field
+      (identifier)
+      (vector_type
+        (declared_type
+          (identifier))))
+    (field
+      (identifier)
+      (declared_type
+        (identifier)))
+    (field
+      (identifier)
+      (vector_type
+        (declared_type
+          (identifier)))))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (builtin_type))
+    (field
+      (identifier)
+      (builtin_type)))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (vector_type
+        (declared_type
+          (identifier)))))
+  (root
+    (identifier)))

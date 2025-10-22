@@ -1,0 +1,39 @@
+========
+tests/dictionary_lookup.fbs
+========
+namespace DictionaryLookup;
+
+table LongFloatEntry {
+  key: long (key);
+  value: float;
+}
+
+table LongFloatMap {
+  entries: [LongFloatEntry];
+}
+root_type LongFloatMap;
+
+--------
+
+(schema
+  (namespace
+    (identifier))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (builtin_type)
+      (attribute
+        (identifier)))
+    (field
+      (identifier)
+      (builtin_type)))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (vector_type
+        (declared_type
+          (identifier)))))
+  (root
+    (identifier)))

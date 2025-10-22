@@ -1,0 +1,20 @@
+========
+tests/nested_namespace_test/nested_namespace_test1.fbs
+========
+namespace NamespaceB;
+
+enum Color:byte { Red, Green, Blue }
+
+--------
+
+(schema
+  (namespace
+    (identifier))
+  (enumeration
+    (identifier)
+    (enumerator
+      (identifier))
+    (enumerator
+      (identifier))
+    (enumerator
+      (identifier))))

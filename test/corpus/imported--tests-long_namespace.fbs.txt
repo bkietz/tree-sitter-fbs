@@ -1,0 +1,27 @@
+========
+tests/long_namespace.fbs
+========
+namespace com.company.test;
+
+table Person {
+  name:string;
+  age:short;
+}
+root_type Person;
+--------
+
+(schema
+  (namespace
+    (identifier)
+    (identifier)
+    (identifier))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (builtin_type))
+    (field
+      (identifier)
+      (builtin_type)))
+  (root
+    (identifier)))

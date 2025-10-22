@@ -1,0 +1,20 @@
+========
+tests/includer_test.fbs
+========
+include "tests/included_test.fbs";
+
+table Wrapper {
+  a:Wrapped;
+}
+
+--------
+
+(schema
+  (include
+    (string))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (declared_type
+        (identifier)))))

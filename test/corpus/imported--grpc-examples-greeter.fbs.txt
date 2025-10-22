@@ -1,0 +1,50 @@
+========
+grpc/examples/greeter.fbs
+========
+namespace models;
+
+table HelloReply {
+  message:string;
+}
+
+table HelloRequest {
+  name:string;
+}
+
+rpc_service Greeter {
+  SayHello(HelloRequest):HelloReply;
+  SayManyHellos(HelloRequest):HelloReply (streaming: "server");
+}
+
+--------
+
+(schema
+  (namespace
+    (identifier))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (builtin_type)))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (builtin_type)))
+  (service
+    (identifier)
+    (method
+      (identifier)
+      (declared_type
+        (identifier))
+      (declared_type
+        (identifier)))
+    (method
+      (identifier)
+      (declared_type
+        (identifier))
+      (declared_type
+        (identifier))
+      (attribute
+        (identifier)
+        (string)))))

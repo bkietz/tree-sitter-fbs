@@ -1,0 +1,28 @@
+========
+tests/ts/bazel_repository_test_dir/two.fbs
+========
+include 'one.fbs';
+
+namespace bazel_repository_test;
+
+table Two {
+  one:One;
+}
+
+root_type Two;
+
+--------
+
+(schema
+  (include
+    (string))
+  (namespace
+    (identifier))
+  (table
+    (identifier)
+    (field
+      (identifier)
+      (declared_type
+        (identifier))))
+  (root
+    (identifier)))

@@ -1,0 +1,14 @@
+========
+tests/name_clash_test/valid_test2.fbs
+========
+namespace B;
+
+union X {}
+
+--------
+
+(schema
+  (namespace
+    (identifier))
+  (union
+    (identifier)))

@@ -1,0 +1,18 @@
+========
+tests/name_clash_test/valid_test1.fbs
+========
+include "valid_test2.fbs";
+
+namespace A;
+
+table X {}
+
+--------
+
+(schema
+  (include
+    (string))
+  (namespace
+    (identifier))
+  (table
+    (identifier)))
